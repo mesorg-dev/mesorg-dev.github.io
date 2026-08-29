@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MESORG — LINKS</title>
+<meta name="description" content="Ссылки">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0a0a;
+    --fg: #f2f2f2;
+    --mute: #8a8a8a;
+    --line: #2a2a2a;
+    --hair: rgba(242,242,242,0.08);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ background:var(--bg); }
+
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:'Archivo', system-ui, sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* film grain / static texture — фон в духе broadcast/news */
+  .noise{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    opacity:0.05;
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .scanline{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:2;
+    background:repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.025) 0px,
+      rgba(255,255,255,0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  .wrap{
+    position:relative;
+    z-index:3;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    max-width:640px;
+    width:100%;
+    margin:0 auto;
+    padding: 8vh 24px 40px;
+  }
+
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    color:var(--mute);
+    text-transform:uppercase;
+    margin-bottom:auto;
+    padding-bottom:10vh;
+  }
+
+  .status{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--fg);
+    animation:blink 1.6s ease-in-out infinite;
+  }
+
+  @keyframes blink{
+    0%,100%{ opacity:1; }
+    50%{ opacity:0.15; }
+  }
+
+  .hero{
+    margin-bottom:8vh;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--mute);
+    margin-bottom:18px;
+  }
+
+  h1{
+    font-weight:900;
+    font-size:clamp(40px, 9vw, 76px);
+    line-height:0.94;
+    letter-spacing:-0.02em;
+    text-transform:uppercase;
+  }
+
+  h1 span{
+    display:block;
+    color:var(--mute);
+    -webkit-text-stroke: 1px var(--fg);
+    color: transparent;
+  }
+
+  .tagline{
+    margin-top:22px;
+    max-width:46ch;
+    color:var(--mute);
+    font-size:15px;
+    line-height:1.6;
+  }
+
+  /* -------- список ссылок -------- */
+  .links{
+    display:flex;
+    flex-direction:column;
+    border-top:1px solid var(--line);
+  }
+
+  .link{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:22px 4px;
+    border-bottom:1px solid var(--line);
+    text-decoration:none;
+    color:var(--fg);
+    position:relative;
+    transition: padding-left 0.25s ease, color 0.25s ease;
+  }
+
+  .link::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:var(--fg);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform 0.25s ease;
+    z-index:-1;
+  }
+
+  .link:hover{
+    color:var(--bg);
+    padding-left:16px;
+  }
+
+  .link:hover::before{
+    transform:scaleX(1);
+  }
+
+  .link:hover .link-arrow{
+    transform:translateX(4px);
+    color:var(--bg);
+  }
+
+  .link:hover .link-index,
+  .link:hover .link-sub{
+    color:var(--bg);
+    opacity:0.6;
+  }
+
+  .link-left{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    min-width:0;
+  }
+
+  .link-index{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--mute);
+    flex-shrink:0;
+  }
+
+  .link-text{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    min-width:0;
+  }
+
+  .link-title{
+    font-weight:700;
+    font-size:19px;
+    letter-spacing:-0.01em;
+    text-transform:uppercase;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  .link-sub{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--mute);
+    letter-spacing:0.02em;
+  }
+
+  .link-arrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:18px;
+    flex-shrink:0;
+    transition: transform 0.25s ease, color 0.25s ease;
+  }
+
+  /* placeholder-слот для будущих ссылок */
+  .link.placeholder{
+    color:var(--mute);
+    cursor:default;
+  }
+  .link.placeholder:hover{
+    padding-left:4px;
+    color:var(--mute);
+  }
+  .link.placeholder:hover::before{
+    transform:scaleX(0);
+  }
+  .link.placeholder .link-title{
+    font-style:normal;
+  }
+
+  footer{
+    margin-top:8vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--mute);
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    border-top:1px solid var(--line);
+    padding-top:20px;
+  }
+
+  footer a{
+    color:var(--mute);
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+  }
+  footer a:hover{
+    color:var(--fg);
+    border-color:var(--fg);
+  }
+
+  @media (max-width:480px){
+    .wrap{ padding-top:6vh; }
+    header{ padding-bottom:6vh; }
+    .hero{ margin-bottom:6vh; }
+    .link-title{ font-size:16px; }
+    footer{ flex-direction:column; align-items:flex-start; gap:8px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="noise"></div>
+  <div class="scanline"></div>
+
+  <div class="wrap">
+
+    <header>
+      <span>EST. 2026</span>
+      <span class="status"><span class="dot"></span>ONLINE</span>
+    </header>
+
+    <div class="hero">
+      <div class="eyebrow">// developer index</div>
+      <h1>MES<span>ORG</span></h1>
+      <p class="tagline">
+        Разработчик. Делаю проекты, пишу код, иногда монтирую.
+        Тут все мои каналы, репозитории и способ со мной связаться.
+      </p>
+    </div>
+
+    <nav class="links">
+
+      <a class="link" href="https://t.me/mesorgdev" target="_blank" rel="noopener">
+        <div class="link-left">
+          <span class="link-index">01</span>
+          <div class="link-text">
+            <span class="link-title">Telegram</span>
+            <span class="link-sub">@mesorgdev</span>
+          </div>
+        </div>
+        <span class="link-arrow">↗</span>
+      </a>
+
+      <a class="link" href="https://github.com/mesorg-dev" target="_blank" rel="noopener">
+        <div class="link-left">
+          <span class="link-index">02</span>
+          <div class="link-text">
+            <span class="link-title">GitHub</span>
+            <span class="link-sub">mesorg-dev — репозитории и проекты</span>
+          </div>
+        </div>
+        <span class="link-arrow">↗</span>
+      </a>
+
+      <a class="link" href="https://t.me/mesorgdev_bot" target="_blank" rel="noopener">
+        <div class="link-left">
+          <span class="link-index">03</span>
+          <div class="link-text">
+            <span class="link-title">Bot</span>
+            <span class="link-sub">@mesorgdev_bot — анонимная связь со мной</span>
+          </div>
+        </div>
+        <span class="link-arrow">↗</span>
+      </a>
+
+      <div class="link placeholder">
+        <div class="link-left">
+          <span class="link-index">04</span>
+          <div class="link-text">
+            <span class="link-title">— свободно —</span>
+            <span class="link-sub">канал проекта / TikTok — добавим позже</span>
+          </div>
+        </div>
+        <span class="link-arrow">·</span>
+      </div>
+
+      <div class="link placeholder">
+        <div class="link-left">
+          <span class="link-index">05</span>
+          <div class="link-text">
+            <span class="link-title">— свободно —</span>
+            <span class="link-sub">место под следующую ссылку</span>
+          </div>
+        </div>
+        <span class="link-arrow">·</span>
+      </div>
+
+    </nav>
+
+    <footer>
+      <span>© 2026 MESORG</span>
+      <span>built on <a href="#">GitHub Pages</a></span>
+    </footer>
+
+  </div>
+
+</body>
+</html>
