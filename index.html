@@ -279,6 +279,99 @@
     .link-title{ font-size:16px; }
     footer{ flex-direction:column; align-items:flex-start; gap:8px; }
   }
+
+  /* ==========================================================
+     DESKTOP — отдельная раскладка от ~980px:
+     слева фиксированная колонка с заголовком, справа список
+  ========================================================== */
+  @media (min-width:980px){
+
+    .wrap{
+      max-width:1240px;
+      display:grid;
+      grid-template-columns: 420px 1fr;
+      column-gap:80px;
+      align-items:start;
+      padding: 6vh 56px 48px;
+    }
+
+    header{
+      grid-column: 1 / -1;
+      padding-bottom:8vh;
+      margin-bottom:0;
+    }
+
+    .side{
+      position:sticky;
+      top:6vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .hero{ margin-bottom:0; }
+
+    h1{
+      font-size:88px;
+    }
+
+    .tagline{
+      max-width:34ch;
+    }
+
+    /* декоративный крупный номер-фон слева, как рамка */
+    .side-meta{
+      margin-top:56px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      font-family:'JetBrains Mono', monospace;
+      font-size:12px;
+      color:var(--mute);
+      letter-spacing:0.05em;
+      text-transform:uppercase;
+      border-top:1px solid var(--line);
+      padding-top:24px;
+    }
+
+    .side-meta div{ display:flex; justify-content:space-between; gap:12px; }
+    .side-meta span:last-child{ color:var(--fg); }
+
+    main.col{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .links{ border-top:1px solid var(--line); }
+
+    .link{
+      padding:34px 8px;
+    }
+
+    .link-index{
+      font-size:13px;
+    }
+
+    .link-title{
+      font-size:28px;
+    }
+
+    .link-sub{
+      font-size:12px;
+    }
+
+    .link-arrow{
+      font-size:24px;
+    }
+
+    .link:hover{
+      padding-left:28px;
+    }
+
+    footer{
+      grid-column: 1 / -1;
+      margin-top:6vh;
+    }
+  }
 </style>
 </head>
 <body>
@@ -293,14 +386,24 @@
       <span class="status"><span class="dot"></span>ONLINE</span>
     </header>
 
-    <div class="hero">
-      <div class="eyebrow">// developer index</div>
-      <h1>MES<span>ORG</span></h1>
-      <p class="tagline">
-        Разработчик. Делаю проекты, пишу код, иногда монтирую.
-        Тут все мои каналы, репозитории и способ со мной связаться.
-      </p>
+    <div class="side">
+      <div class="hero">
+        <div class="eyebrow">// developer index</div>
+        <h1>MES<span>ORG</span></h1>
+        <p class="tagline">
+          Разработчик. Делаю проекты, пишу код, иногда монтирую.
+          Тут все мои каналы, репозитории и способ со мной связаться.
+        </p>
+      </div>
+
+      <div class="side-meta">
+        <div><span>Status</span><span>Online</span></div>
+        <div><span>Base</span><span>RU</span></div>
+        <div><span>Contact</span><span>via bot ↓</span></div>
+      </div>
     </div>
+
+    <main class="col">
 
     <nav class="links">
 
@@ -360,6 +463,8 @@
       </div>
 
     </nav>
+
+    </main>
 
     <footer>
       <span>© 2026 MESORG</span>
