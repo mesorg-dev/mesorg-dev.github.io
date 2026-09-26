@@ -272,12 +272,95 @@
     border-color:var(--fg);
   }
 
-  @media (max-width:480px){
-    .wrap{ padding-top:6vh; }
-    header{ padding-bottom:6vh; }
-    .hero{ margin-bottom:6vh; }
-    .link-title{ font-size:16px; }
-    footer{ flex-direction:column; align-items:flex-start; gap:8px; }
+  @media (max-width:768px){
+
+    .wrap{
+      padding: 6vh 18px 32px;
+    }
+
+    header{
+      font-size:11px;
+      padding-bottom:7vh;
+    }
+
+    .eyebrow{ font-size:11px; margin-bottom:14px; }
+
+    h1{
+      font-size:clamp(34px, 12vw, 52px);
+    }
+
+    .tagline{
+      margin-top:16px;
+      font-size:14px;
+      max-width:none;
+    }
+
+    .hero{ margin-bottom:5vh; }
+
+    .side-meta{
+      margin-top:36px;
+      padding-top:18px;
+      gap:10px;
+    }
+
+    /* тач-таргеты крупнее, hover-заливка выключена — на телефоне
+       она залипает после тапа вместо ховера, поэтому используем
+       лёгкий :active вместо постоянной инверсии цвета */
+    .link{
+      padding:20px 4px;
+      gap:12px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .link::before{ display:none; }
+
+    .link:hover{
+      color:var(--fg);
+      padding-left:4px;
+    }
+
+    .link:hover .link-arrow,
+    .link:hover .link-index,
+    .link:hover .link-sub{
+      color:inherit;
+      opacity:1;
+      transform:none;
+    }
+
+    .link:active{
+      background:var(--hair);
+      padding-left:12px;
+    }
+
+    .link-left{
+      min-width:0;
+      flex:1;
+      gap:12px;
+    }
+
+    .link-index{ font-size:11px; }
+
+    .link-title{
+      font-size:17px;
+      white-space:normal;
+      overflow-wrap:break-word;
+    }
+
+    .link-sub{
+      font-size:10.5px;
+      white-space:normal;
+      line-height:1.4;
+    }
+
+    .link-arrow{ font-size:16px; }
+
+    footer{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:10px;
+      margin-top:5vh;
+      padding-top:16px;
+    }
   }
 
   /* ==========================================================
@@ -440,20 +523,31 @@
         <span class="link-arrow">↗</span>
       </a>
 
-      <div class="link placeholder">
+      <a class="link" href="https://www.tiktok.com/@mesorgdev" target="_blank" rel="noopener">
         <div class="link-left">
           <span class="link-index">04</span>
           <div class="link-text">
-            <span class="link-title">— свободно —</span>
-            <span class="link-sub">канал проекта / TikTok — добавим позже</span>
+            <span class="link-title">TikTok</span>
+            <span class="link-sub">@mesorgdev</span>
           </div>
         </div>
-        <span class="link-arrow">·</span>
-      </div>
+        <span class="link-arrow">↗</span>
+      </a>
+
+      <a class="link" href="https://github.com/mesorg-dev/NekoStrap" target="_blank" rel="noopener">
+        <div class="link-left">
+          <span class="link-index">05</span>
+          <div class="link-text">
+            <span class="link-title">NekoStrap</span>
+            <span class="link-sub">лаунчер Roblox — репозиторий на GitHub</span>
+          </div>
+        </div>
+        <span class="link-arrow">↗</span>
+      </a>
 
       <div class="link placeholder">
         <div class="link-left">
-          <span class="link-index">05</span>
+          <span class="link-index">06</span>
           <div class="link-text">
             <span class="link-title">— свободно —</span>
             <span class="link-sub">место под следующую ссылку</span>
